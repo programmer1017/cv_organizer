@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Organizer | أداة تنظيم وصناعة السيرة الذاتية</title>
+  <style>
+    :root {
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #0f172a;
+      --accent-hover: #1e293b;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --ok-border: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 18px;
+    }
+
+    .topbar-inner {
+      max-width: 1680px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-ats {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .btn-xs {
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+
+    .icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Mobile Tabs */
+    .mobile-tabs {
+      display: none;
+      margin-top: 10px;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      gap: 4px;
+    }
+
+    .mobile-tabs .seg-btn {
+      flex: 1;
+      text-align: center;
+    }
+
+    /* Workspace Layout */
+    .workspace {
+      max-width: 1680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(340px, 46%) minmax(360px, 54%);
+      min-height: calc(100vh - 64px);
+    }
+
+    .editor-pane {
+      padding: 18px;
+      border-left: 1px solid var(--border-subtle);
+      background: var(--bg-app);
+      overflow-y: auto;
+      max-height: calc(100vh - 64px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: var(--radius-md);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .col-span-2 {
+      grid-column: span 2;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      transition: border-color 0.15s, outline 0.15s;
+    }
+
+    .input::placeholder, .textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .input:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .textarea {
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* Repeatable Item Blocks */
+    .item-block {
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-block-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-index {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bullet-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ATS Checker */
+    .ats-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ats-score {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #f1f5f9;
+      color: var(--text-primary);
+    }
+
+    .ats-score.good {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .ats-score.mid {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .ats-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 11.5px;
+    }
+
+    .ats-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .ats-item.ok {
+      color: var(--text-primary);
+    }
+
+    .ats-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .ats-item.ok .ats-dot {
+      background: #059669;
+    }
+
+    .ats-tips {
+      margin: 0;
+      padding-right: 18px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* Cleanup Log */
+    .log-list {
+      margin: 0;
+      padding-right: 18px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Pure White Edge-to-Edge Preview Canvas (NO paper shadow, NO desk bg, NO card border) */
+    .preview-pane {
+      background: #ffffff;
+      overflow-y: auto;
+      max-height: calc(100vh - 64px);
+    }
+
+    #cv-preview {
+      width: 100%;
+      min-height: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 36px 42px;
+      box-shadow: none;
+      border: none;
+    }
+
+    .cv-empty-state {
+      color: #64748b;
+      padding: 64px 24px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .cv-empty-state h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .cv-header {
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid #0f172a;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #0f172a;
+    }
+
+    .cv-role {
+      margin: 4px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .cv-contact {
+      margin: 8px 0 0;
+      font-size: 11.5px;
+      color: #475569;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 12px;
+    }
+
+    .cv-section {
+      margin-top: 18px;
+    }
+
+    .cv-section-title {
+      margin: 0 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #cbd5e1;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #0f172a;
+    }
+
+    .cv-summary {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #1e293b;
+    }
+
+    .cv-entry {
+      margin-bottom: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .cv-entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cv-entry-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .cv-entry-meta {
+      font-weight: 400;
+      color: #475569;
+    }
+
+    .cv-entry-date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .cv-bullets {
+      margin: 5px 0 0;
+      padding-right: 18px;
+      padding-left: 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+
+    #cv-preview[dir="ltr"] .cv-bullets {
+      padding-right: 0;
+      padding-left: 18px;
+    }
+
+    .cv-bullets li {
+      margin-bottom: 3px;
+    }
+
+    .cv-skills-list {
+      margin: 0;
+      padding-right: 18px;
+      padding-left: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #1e293b;
+    }
+
+    #cv-preview[dir="ltr"] .cv-skills-list {
+      padding-right: 0;
+      padding-left: 18px;
+    }
+
+    .cv-edu-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 4px;
+      color: #1e293b;
+    }
+
+    /* Hidden utility */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .modal p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .editor-pane, .preview-pane {
+        max-height: none;
+        border-left: none;
+      }
+      .mobile-tabs {
+        display: flex;
+      }
+      .mobile-hide {
+        display: none !important;
+      }
+      #cv-preview {
+        padding: 24px 20px;
+      }
+      .grid-2, .ats-list {
+        grid-template-columns: 1fr;
+      }
+      .col-span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* Strict Print / PDF Styles: Edge-to-edge pure white */
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 14mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .workspace {
+        display: block !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+      }
+      .preview-pane {
+        display: block !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+      }
+      #cv-preview {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">CV</div>
+        <div>
+          <h1 class="brand-title">
+            CV Organizer
+            <span class="badge-ats">ATS</span>
+          </h1>
+          <p class="brand-sub">حفظ تلقائي محلي داخل المتصفح — جاهز للاستخدام اليومي بدون إيموجي</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="seg-group" role="group" aria-label="لغة المعاينة">
+          <button type="button" class="seg-btn active" data-lang="ar">عربي</button>
+          <button type="button" class="seg-btn" data-lang="en">English</button>
+          <button type="button" class="seg-btn" data-lang="bi">ثنائي</button>
+        </div>
+
+        <button type="button" class="btn" id="btn-export-json">تصدير JSON</button>
+        <button type="button" class="btn" id="btn-import-json">استيراد JSON</button>
+        <input type="file" id="json-file-input" accept="application/json" class="hidden" />
+
+        <button type="button" class="btn" id="btn-download-md">تنزيل .md</button>
+        <button type="button" class="btn" id="btn-copy-md">نسخ Markdown</button>
+        <button type="button" class="btn btn-primary" id="btn-print">طباعة / PDF</button>
+        <button type="button" class="btn btn-danger" id="btn-clear-open">مسح الكل</button>
+      </div>
+    </div>
+
+    <div class="mobile-tabs">
+      <button type="button" class="seg-btn active" id="mob-edit-btn">تحرير البيانات</button>
+      <button type="button" class="seg-btn" id="mob-preview-btn">معاينة السيرة</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+
+    <!-- Editor Pane -->
+    <section class="editor-pane no-print" id="editor-pane">
+
+      <!-- Mode Switch -->
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="mode-create">إنشاء سيرة ذاتية</button>
+        <button type="button" class="mode-btn" id="mode-untangle">ترتيب وتدقيق نص متلخبط</button>
+      </div>
+
+      <!-- Real-Time ATS Readiness Checker -->
+      <div class="card">
+        <div class="ats-header">
+          <h2 class="card-title">مؤشر الجاهزية لأنظمة ATS</h2>
+          <span class="ats-score" id="ats-score">0%</span>
+        </div>
+        <ul class="ats-list" id="ats-checklist"></ul>
+        <ul class="ats-tips hidden" id="ats-tips"></ul>
+      </div>
+
+      <!-- Untangle & Audit Mode -->
+      <div id="panel-untangle" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">لصق نص السيرة الذاتية المتلخبطة</h2>
+          </div>
+          <div class="field">
+            <label for="untangle-input">النص الخام (عربي أو إنجليزي)</label>
+            <textarea
+              id="untangle-input"
+              class="textarea"
+              rows="10"
+              placeholder="الصق هنا نص السيرة الذاتية غير المرتب أو المكرر لتفكيك الأقسام وحذف التكرارات واستخراج بيانات التواصل..."
+            ></textarea>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-primary" id="btn-run-untangle" style="flex:1;">تحليل وترتيب النص</button>
+            <button type="button" class="btn" id="btn-clear-untangle">تفريغ المربع</button>
+          </div>
+        </div>
+
+        <div class="card hidden" id="cleanup-log-card">
+          <div class="card-header">
+            <h2 class="card-title">سجل التنظيف والاستخراج</h2>
+            <button type="button" class="btn btn-xs btn-primary" id="btn-transfer-editor">نقل إلى المحرر</button>
+          </div>
+          <ul class="log-list" id="cleanup-log-list"></ul>
+        </div>
+      </div>
+
+      <!-- Create Mode -->
+      <div id="panel-create" style="display:flex; flex-direction:column; gap:14px;">
+
+        <!-- 1. Header -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">1. البيانات الأساسية ومعلومات التواصل</h2>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="f-name-ar">الاسم الكامل (عربي)</label>
+              <input id="f-name-ar" class="input" type="text" placeholder="أدخل اسمك الكامل" />
+            </div>
+            <div class="field">
+              <label for="f-name-en">Full Name (English)</label>
+              <input id="f-name-en" class="input" type="text" dir="ltr" placeholder="Full Name" />
+            </div>
+            <div class="field">
+              <label for="f-role-ar">المسمى الوظيفي المستهدف (عربي)</label>
+              <input id="f-role-ar" class="input" type="text" placeholder="مثال: مهندس برمجيات" />
+            </div>
+            <div class="field">
+              <label for="f-role-en">Target Role (English)</label>
+              <input id="f-role-en" class="input" type="text" dir="ltr" placeholder="e.g. Software Engineer" />
+            </div>
+            <div class="field">
+              <label for="f-location-ar">المدينة، الدولة (عربي)</label>
+              <input id="f-location-ar" class="input" type="text" placeholder="المدينة، الدولة" />
+            </div>
+            <div class="field">
+              <label for="f-location-en">Location (English)</label>
+              <input id="f-location-en" class="input" type="text" dir="ltr" placeholder="City, Country" />
+            </div>
+            <div class="field">
+              <label for="f-email">البريد الإلكتروني</label>
+              <input id="f-email" class="input" type="email" dir="ltr" placeholder="name@domain.com" />
+            </div>
+            <div class="field">
+              <label for="f-phone">رقم الهاتف</label>
+              <input id="f-phone" class="input" type="text" dir="ltr" placeholder="+966 5X XXX XXXX" />
+            </div>
+            <div class="field col-span-2">
+              <label for="f-links">روابط LinkedIn / GitHub / Portfolio (مفصولة بفاصلة)</label>
+              <input id="f-links" class="input" type="text" dir="ltr" placeholder="linkedin.com/in/..., github.com/..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Summary -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">2. الملخص المهني</h2>
+          </div>
+          <div class="field">
+            <label for="f-summary-ar">الملخص (عربي — يفضل 2 إلى 3 أسطر مركزة)</label>
+            <textarea id="f-summary-ar" class="textarea" rows="3" placeholder="اكتب ملخصاً موجزاً يوضح تخصصك، أبرز خبراتك، والقيمة التي تقدمها للدور المستهدف."></textarea>
+          </div>
+          <div class="field">
+            <label for="f-summary-en">Professional Summary (English)</label>
+            <textarea id="f-summary-en" class="textarea" rows="3" dir="ltr" placeholder="Write a concise 2-3 line summary highlighting your focus, experience, and value."></textarea>
+          </div>
+        </div>
+
+        <!-- 3. Experience & Projects -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">3. الخبرات والمشاريع</h2>
+            <button type="button" class="btn btn-xs btn-primary" id="btn-add-exp">إضافة عنصر</button>
+          </div>
+          <div id="exp-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+        <!-- 4. Skills -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">4. المهارات التقنية والأساسية (مصنفة)</h2>
+            <button type="button" class="btn btn-xs btn-primary" id="btn-add-skill">إضافة تصنيف</button>
+          </div>
+          <div id="skill-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+        <!-- 5. Education -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">5. التعليم والشهادات</h2>
+            <button type="button" class="btn btn-xs btn-primary" id="btn-add-edu">إضافة مؤهل</button>
+          </div>
+          <div id="edu-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+        <!-- 6. Languages -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">6. اللغات</h2>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="f-langs-ar">اللغات (عربي)</label>
+              <input id="f-langs-ar" class="input" type="text" placeholder="العربية (اللغة الأم) | الإنجليزية (متقدم)" />
+            </div>
+            <div class="field">
+              <label for="f-langs-en">Languages (English)</label>
+              <input id="f-langs-en" class="input" type="text" dir="ltr" placeholder="Arabic (Native) | English (Professional)" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Pure White Edge-to-Edge Preview Pane -->
+    <section class="preview-pane mobile-hide" id="preview-pane">
+      <article id="cv-preview" dir="rtl"></article>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden no-print"></div>
+
+  <!-- Clear All Confirmation Modal -->
+  <div id="clear-modal" class="modal-backdrop hidden no-print">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title">
+      <h3 id="clear-modal-title">تأكيد مسح جميع البيانات</h3>
+      <p>سيتم حذف جميع الحقول المحفوظة محلياً في المتصفح والبدء بصفحة فارغة. هل تريد المتابعة؟</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btn-clear-cancel">إلغاء</button>
+        <button type="button" class="btn btn-danger" id="btn-clear-confirm">مسح الكل</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'cv_organizer_prod_v1';
+
+      function uid() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function createEmptyState() {
+        return {
+          previewLang: 'ar',
+          nameAr: '',
+          nameEn: '',
+          roleAr: '',
+          roleEn: '',
+          locationAr: '',
+          locationEn: '',
+          email: '',
+          phone: '',
+          links: '',
+          summaryAr: '',
+          summaryEn: '',
+          experiences: [],
+          skills: [],
+          education: [],
+          langsAr: '',
+          langsEn: ''
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createEmptyState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(createEmptyState(), parsed);
+        } catch (err) {
+          return createEmptyState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          /* ignore storage quota issues */
+        }
+      }
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const el = document.getElementById('toast');
+        el.textContent = message;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2400);
+      }
+
+      const staticFields = {
+        'f-name-ar': 'nameAr',
+        'f-name-en': 'nameEn',
+        'f-role-ar': 'roleAr',
+        'f-role-en': 'roleEn',
+        'f-location-ar': 'locationAr',
+        'f-location-en': 'locationEn',
+        'f-email': 'email',
+        'f-phone': 'phone',
+        'f-links': 'links',
+        'f-summary-ar': 'summaryAr',
+        'f-summary-en': 'summaryEn',
+        'f-langs-ar': 'langsAr',
+        'f-langs-en': 'langsEn'
+      };
+
+      function syncInputs() {
+        Object.keys(staticFields).forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.value = state[staticFields[id]] || '';
+        });
+        updateLangButtons();
+        renderExpList();
+        renderSkillList();
+        renderEduList();
+        renderPreview();
+        renderATS();
+      }
+
+      Object.keys(staticFields).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', function () {
+          state[staticFields[id]] = el.value;
+          saveState();
+          renderPreview();
+          renderATS();
+        });
+      });
+
+      function moveItem(arr, index, delta) {
+        const target = index + delta;
+        if (target < 0 || target >= arr.length) return;
+        const temp = arr[index];
+        arr[index] = arr[target];
+        arr[target] = temp;
+      }
+
+      /* Render Experience Editor */
+      function renderExpList() {
+        const container = document.getElementById('exp-list');
+        if (!state.experiences.length) {
+          container.innerHTML = '<div style="font-size:12px; color:#64748b; text-align:center; padding:8px 0;">لا توجد عناصر مضافة بعد. اضغط "إضافة عنصر" لبدء الإدخال.</div>';
+          return;
+        }
+        container.innerHTML = state.experiences.map(function (item, idx) {
+          const bulletsAr = Array.isArray(item.bulletsAr) ? item.bulletsAr : (item.bulletsAr ? String(item.bulletsAr).split('\n') : ['']);
+          const bulletsEn = Array.isArray(item.bulletsEn) ? item.bulletsEn : (item.bulletsEn ? String(item.bulletsEn).split('\n') : ['']);
+          return (
+            '<div class="item-block">' +
+              '<div class="item-block-top">' +
+                '<span class="item-index">عنصر ' + (idx + 1) + '</span>' +
+                '<div class="item-actions">' +
+                  '<button type="button" class="btn btn-xs" onclick="cvApp.moveExp(' + idx + ',-1)" ' + (idx === 0 ? 'disabled' : '') + '>أعلى</button>' +
+                  '<button type="button" class="btn btn-xs" onclick="cvApp.moveExp(' + idx + ',1)" ' + (idx === state.experiences.length - 1 ? 'disabled' : '') + '>أسفل</button>' +
+                  '<button type="button" class="btn btn-xs btn-danger" onclick="cvApp.removeExp(\'' + item.id + '\')">حذف</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="grid-2">' +
+                '<input class="input" type="text" placeholder="المسمى الوظيفي أو اسم المشروع (عربي)" value="' + esc(item.titleAr) + '" oninput="cvApp.updateExp(\'' + item.id + '\',\'titleAr\',this.value)" />' +
+                '<input class="input" type="text" dir="ltr" placeholder="Role / Project Title (EN)" value="' + esc(item.titleEn) + '" oninput="cvApp.updateExp(\'' + item.id + '\',\'titleEn\',this.value)" />' +
+                '<input class="input" type="text" placeholder="الجهة أو السياق (عربي)" value="' + esc(item.metaAr) + '" oninput="cvApp.updateExp(\'' + item.id + '\',\'metaAr\',this.value)" />' +
+                '<input class="input" type="text" dir="ltr" placeholder="Company / Context (EN)" value="' + esc(item.metaEn) + '" oninput="cvApp.updateExp(\'' + item.id + '\',\'metaEn\',this.value)" />' +
+                '<input class="input col-span-2" type="text" dir="ltr" placeholder="التواريخ (مثال: Jan 2024 - Present)" value="' + esc(item.dates) + '" oninput="cvApp.updateExp(\'' + item.id + '\',\'dates\',this.value)" />' +
+              '</div>' +
+              '<div style="display:flex; flex-direction:column; gap:6px; margin-top:2px;">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                  '<span style="font-size:11px; font-weight:600; color:#475569;">نقاط الإنجاز (عربي)</span>' +
+                  '<button type="button" class="btn btn-xs" onclick="cvApp.addBullet(\'' + item.id + '\',\'ar\')">إضافة نقطة</button>' +
+                '</div>' +
+                bulletsAr.map(function (b, bIdx) {
+                  return (
+                    '<div class="bullet-row">' +
+                      '<input class="input" type="text" placeholder="ابدأ بفعل إنجاز واضح واذكر النتيجة إن توفرت" value="' + esc(b) + '" oninput="cvApp.updateBullet(\'' + item.id + '\',\'ar\',' + bIdx + ',this.value)" />' +
+                      '<button type="button" class="btn btn-xs btn-danger" onclick="cvApp.removeBullet(\'' + item.id + '\',\'ar\',' + bIdx + ')">حذف</button>' +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>' +
+              '<div style="display:flex; flex-direction:column; gap:6px; margin-top:2px;">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                  '<span style="font-size:11px; font-weight:600; color:#475569;">Bullet Points (English)</span>' +
+                  '<button type="button" class="btn btn-xs" onclick="cvApp.addBullet(\'' + item.id + '\',\'en\')">Add Bullet</button>' +
+                '</div>' +
+                bulletsEn.map(function (b, bIdx) {
+                  return (
+                    '<div class="bullet-row">' +
+                      '<input class="input" type="text" dir="ltr" placeholder="Start with an action verb and measurable outcome" value="' + esc(b) + '" oninput="cvApp.updateBullet(\'' + item.id + '\',\'en\',' + bIdx + ',this.value)" />' +
+                      '<button type="button" class="btn btn-xs btn-danger" onclick="cvApp.removeBullet(\'' + item.id + '\',\'en\',' + bIdx + ')">حذف</button>' +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* Render Skills Editor */
+      function renderSkillList() {
+        const container = document.getElementById('skill-list');
+        if (!state.skills.length) {
+          container.innerHTML = '<div style="font-size:12px; color:#64748b; text-align:center; padding:8px 0;">لا توجد تصنيفات مهارات بعد.</div>';
+          return;
+        }
+        container.innerHTML = state.skills.map(function (item, idx) {
+          return (
+            '<div class="item-block">' +
+              '<div class="item-block-top">' +
+                '<span class="item-index">تصنيف ' + (idx + 1) + '</span>' +
+                '<div class="item-actions">' +
+                  '<button type="button" class="btn btn-xs" onclick="cvApp.moveSkill(' + idx + ',-1)" ' + (idx === 0 ? 'disabled' : '') + '>أعلى</button>' +
+                  '<button type="button" class="btn btn-xs" onclick="cvApp.moveSkill(' + idx + ',1)" ' + (idx === state.skills.length - 1 ? 'disabled' : '') + '>أسفل</button>' +
+                  '<button type="button" class="btn btn-xs btn-danger" onclick="cvApp.removeSkill(\'' + item.id + '\')">حذف</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="grid-2">' +
+                '<input class="input" type="text" placeholder="اسم التصنيف (عربي)" value="' + esc(item.catAr) + '" oninput="cvApp.updateSkill(\'' + item.id + '\',\'catAr\',this.value)" />' +
+                '<input class="input" type="text" dir="ltr" placeholder="Category (EN)" value="' + esc(item.catEn) + '" oninput="cvApp.updateSkill(\'' + item.id + '\',\'catEn\',this.value)" />' +
+                '<input class="input col-span-2" type="text" dir="ltr" placeholder="Skill 1, Skill 2, Skill 3" value="' + esc(item.items) + '" oninput="cvApp.updateSkill(\'' + item.id + '\',\'items\',this.value)" />' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* Render Education Editor */
+      function renderEduList() {
+        const container = document.getElementById('edu-list');
+        if (!state.education.length) {
+          container.innerHTML = '<div style="font-size:12px; color:#64748b; text-align:center; padding:8px 0;">لا توجد مؤهلات أو شهادات مضافة بعد.</div>';
+          return;
+        }
+        container.innerHTML = state.education.map(function (item, idx) {
+          return (
+            '<div class="item-block">' +
+              '<div class="item-block-top">' +
+                '<span class="item-index">مؤهل ' + (idx + 1) + '</span>' +
+                '<div class="item-actions">' +
+                  '<button type="button" class="btn btn-xs" onclick="cvApp.moveEdu(' + idx + ',-1)" ' + (idx === 0 ? 'disabled' : '') + '>أعلى</button>' +
+                  '<button type="button" class="btn btn-xs" onclick="cvApp.moveEdu(' + idx + ',1)" ' + (idx === state.education.length - 1 ? 'disabled' : '') + '>أسفل</button>' +
+                  '<button type="button" class="btn btn-xs btn-danger" onclick="cvApp.removeEdu(\'' + item.id + '\')">حذف</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="grid-2">' +
+                '<input class="input" type="text" placeholder="المؤهل أو الشهادة (عربي)" value="' + esc(item.degreeAr) + '" oninput="cvApp.updateEdu(\'' + item.id + '\',\'degreeAr\',this.value)" />' +
+                '<input class="input" type="text" dir="ltr" placeholder="Degree / Certification (EN)" value="' + esc(item.degreeEn) + '" oninput="cvApp.updateEdu(\'' + item.id + '\',\'degreeEn\',this.value)" />' +
+                '<input class="input" type="text" placeholder="الجهة المانحة" value="' + esc(item.instAr) + '" oninput="cvApp.updateEdu(\'' + item.id + '\',\'instAr\',this.value)" />' +
+                '<input class="input" type="text" dir="ltr" placeholder="السنة (مثال: 2025)" value="' + esc(item.year) + '" oninput="cvApp.updateEdu(\'' + item.id + '\',\'year\',this.value)" />' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* Expose safe CRUD handlers */
+      window.cvApp = {
+        updateExp: function (id, key, val) {
+          const obj = state.experiences.find(function (x) { return x.id === id; });
+          if (obj) { obj[key] = val; saveState(); renderPreview(); renderATS(); }
+        },
+        removeExp: function (id) {
+          state.experiences = state.experiences.filter(function (x) { return x.id !== id; });
+          saveState(); renderExpList(); renderPreview(); renderATS();
+        },
+        moveExp: function (idx, delta) {
+          moveItem(state.experiences, idx, delta);
+          saveState(); renderExpList(); renderPreview();
+        },
+        addBullet: function (id, lang) {
+          const obj = state.experiences.find(function (x) { return x.id === id; });
+          if (!obj) return;
+          const k = lang === 'en' ? 'bulletsEn' : 'bulletsAr';
+          if (!Array.isArray(obj[k])) obj[k] = obj[k] ? [obj[k]] : [];
+          obj[k].push('');
+          saveState(); renderExpList(); renderPreview(); renderATS();
+        },
+        updateBullet: function (id, lang, idx, val) {
+          const obj = state.experiences.find(function (x) { return x.id === id; });
+          if (!obj) return;
+          const k = lang === 'en' ? 'bulletsEn' : 'bulletsAr';
+          if (!Array.isArray(obj[k])) obj[k] = [''];
+          obj[k][idx] = val;
+          saveState(); renderPreview(); renderATS();
+        },
+        removeBullet: function (id, lang, idx) {
+          const obj = state.experiences.find(function (x) { return x.id === id; });
+          if (!obj) return;
+          const k = lang === 'en' ? 'bulletsEn' : 'bulletsAr';
+          if (!Array.isArray(obj[k])) return;
+          obj[k].splice(idx, 1);
+          saveState(); renderExpList(); renderPreview(); renderATS();
+        },
+        updateSkill: function (id, key, val) {
+          const obj = state.skills.find(function (x) { return x.id === id; });
+          if (obj) { obj[key] = val; saveState(); renderPreview(); renderATS(); }
+        },
+        removeSkill: function (id) {
+          state.skills = state.skills.filter(function (x) { return x.id !== id; });
+          saveState(); renderSkillList(); renderPreview(); renderATS();
+        },
+        moveSkill: function (idx, delta) {
+          moveItem(state.skills, idx, delta);
+          saveState(); renderSkillList(); renderPreview();
+        },
+        updateEdu: function (id, key, val) {
+          const obj = state.education.find(function (x) { return x.id === id; });
+          if (obj) { obj[key] = val; saveState(); renderPreview(); renderATS(); }
+        },
+        removeEdu: function (id) {
+          state.education = state.education.filter(function (x) { return x.id !== id; });
+          saveState(); renderEduList(); renderPreview(); renderATS();
+        },
+        moveEdu: function (idx, delta) {
+          moveItem(state.education, idx, delta);
+          saveState(); renderEduList(); renderPreview();
+        }
+      };
+
+      document.getElementById('btn-add-exp').addEventListener('click', function () {
+        state.experiences.push({
+          id: uid(), titleAr: '', titleEn: '', metaAr: '', metaEn: '', dates: '', bulletsAr: [''], bulletsEn: ['']
+        });
+        saveState(); renderExpList(); renderPreview(); renderATS();
+      });
+
+      document.getElementById('btn-add-skill').addEventListener('click', function () {
+        state.skills.push({ id: uid(), catAr: '', catEn: '', items: '' });
+        saveState(); renderSkillList(); renderPreview(); renderATS();
+      });
+
+      document.getElementById('btn-add-edu').addEventListener('click', function () {
+        state.education.push({ id: uid(), degreeAr: '', degreeEn: '', instAr: '', year: '' });
+        saveState(); renderEduList(); renderPreview(); renderATS();
+      });
+
+      /* Preview Language Switch */
+      function updateLangButtons() {
+        document.querySelectorAll('[data-lang]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === state.previewLang);
+        });
+      }
+      document.querySelectorAll('[data-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.previewLang = btn.getAttribute('data-lang');
+          saveState();
+          updateLangButtons();
+          renderPreview();
+        });
+      });
+
+      /* Render Edge-to-Edge Pure White Preview */
+      function renderPreview() {
+        const root = document.getElementById('cv-preview');
+        const lang = state.previewLang || 'ar';
+        const isEn = lang === 'en';
+        const isBi = lang === 'bi';
+        root.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+
+        const hasAnyContent = Boolean(
+          state.nameAr || state.nameEn || state.roleAr || state.roleEn ||
+          state.summaryAr || state.summaryEn || state.email || state.phone ||
+          state.experiences.length || state.skills.length || state.education.length
+        );
+
+        if (!hasAnyContent) {
+          root.innerHTML =
+            '<div class="cv-empty-state">' +
+              '<h2>معاينة السيرة الذاتية</h2>' +
+              '<p>ابدأ بتعبئة الحقول في المحرر، أو استخدم تبويب "ترتيب وتدقيق نص متلخبط" لاستيراد نصك وتنظيمه مباشرة.</p>' +
+            '</div>';
+          return;
+        }
+
+        const name = isEn
+          ? (state.nameEn || state.nameAr)
+          : isBi
+            ? [state.nameAr, state.nameEn].filter(Boolean).join(' | ')
+            : (state.nameAr || state.nameEn);
+
+        const role = isEn
+          ? (state.roleEn || state.roleAr)
+          : isBi
+            ? [state.roleAr, state.roleEn].filter(Boolean).join(' | ')
+            : (state.roleAr || state.roleEn);
+
+        const loc = isEn ? (state.locationEn || state.locationAr) : (state.locationAr || state.locationEn);
+        const links = (state.links || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+        const contacts = [loc, state.email, state.phone].concat(links).filter(Boolean);
+
+        const tSummary = isEn ? 'PROFESSIONAL SUMMARY' : isBi ? 'الملخص المهني | PROFESSIONAL SUMMARY' : 'الملخص المهني';
+        const tExp = isEn ? 'EXPERIENCE & PROJECTS' : isBi ? 'الخبرات والمشاريع | EXPERIENCE & PROJECTS' : 'الخبرات والمشاريع';
+        const tSkills = isEn ? 'TECHNICAL & CORE SKILLS' : isBi ? 'المهارات التقنية والأساسية | SKILLS' : 'المهارات التقنية والأساسية';
+        const tEdu = isEn ? 'EDUCATION & CERTIFICATIONS' : isBi ? 'التعليم والشهادات | EDUCATION & CERTIFICATIONS' : 'التعليم والشهادات';
+        const tLangs = isEn ? 'LANGUAGES' : isBi ? 'اللغات | LANGUAGES' : 'اللغات';
+
+        let html = '';
+        html += '<header class="cv-header">';
+        if (name) html += '<h1 class="cv-name">' + esc(name) + '</h1>';
+        if (role) html += '<p class="cv-role">' + esc(role) + '</p>';
+        if (contacts.length) {
+          html += '<p class="cv-contact">' + contacts.map(function (c) {
+            return '<span dir="ltr">' + esc(c) + '</span>';
+          }).join('<span>|</span>') + '</p>';
+        }
+        html += '</header>';
+
+        if (state.summaryAr || state.summaryEn) {
+          html += '<section class="cv-section"><h2 class="cv-section-title">' + tSummary + '</h2>';
+          if (isBi) {
+            if (state.summaryAr) html += '<p class="cv-summary">' + esc(state.summaryAr) + '</p>';
+            if (state.summaryEn) html += '<p class="cv-summary" dir="ltr" style="margin-top:5px;">' + esc(state.summaryEn) + '</p>';
+          } else {
+            const s = isEn ? (state.summaryEn || state.summaryAr) : (state.summaryAr || state.summaryEn);
+            html += '<p class="cv-summary">' + esc(s) + '</p>';
+          }
+          html += '</section>';
+        }
+
+        const filledExps = state.experiences.filter(function (e) {
+          return e.titleAr || e.titleEn || e.metaAr || e.metaEn;
+        });
+        if (filledExps.length) {
+          html += '<section class="cv-section"><h2 class="cv-section-title">' + tExp + '</h2>';
+          filledExps.forEach(function (item) {
+            const title = isEn ? (item.titleEn || item.titleAr) : isBi ? [item.titleAr, item.titleEn].filter(Boolean).join(' | ') : (item.titleAr || item.titleEn);
+            const meta = isEn ? (item.metaEn || item.metaAr) : isBi ? [item.metaAr, item.metaEn].filter(Boolean).join(' / ') : (item.metaAr || item.metaEn);
+            const bAr = (Array.isArray(item.bulletsAr) ? item.bulletsAr : []).map(function (s) { return s.trim(); }).filter(Boolean);
+            const bEn = (Array.isArray(item.bulletsEn) ? item.bulletsEn : []).map(function (s) { return s.trim(); }).filter(Boolean);
+
+            html += '<div class="cv-entry"><div class="cv-entry-head">';
+            html += '<h3 class="cv-entry-title">' + esc(title) + (meta ? ' <span class="cv-entry-meta">— ' + esc(meta) + '</span>' : '') + '</h3>';
+            if (item.dates) html += '<span class="cv-entry-date" dir="ltr">' + esc(item.dates) + '</span>';
+            html += '</div>';
+
+            let bulletItems = '';
+            if (isBi) {
+              bulletItems = bAr.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') +
+                bEn.map(function (b) { return '<li dir="ltr" style="text-align:left;">' + esc(b) + '</li>'; }).join('');
+            } else {
+              const list = isEn ? (bEn.length ? bEn : bAr) : (bAr.length ? bAr : bEn);
+              bulletItems = list.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('');
+            }
+            if (bulletItems) html += '<ul class="cv-bullets">' + bulletItems + '</ul>';
+            html += '</div>';
+          });
+          html += '</section>';
+        }
+
+        const filledSkills = state.skills.filter(function (s) { return s.catAr || s.catEn || s.items; });
+        if (filledSkills.length) {
+          html += '<section class="cv-section"><h2 class="cv-section-title">' + tSkills + '</h2><ul class="cv-skills-list">';
+          filledSkills.forEach(function (s) {
+            const cat = isEn ? (s.catEn || s.catAr) : isBi ? [s.catAr, s.catEn].filter(Boolean).join(' / ') : (s.catAr || s.catEn);
+            html += '<li><strong>' + esc(cat) + ':</strong> <span dir="ltr">' + esc(s.items) + '</span></li>';
+          });
+          html += '</ul></section>';
+        }
+
+        const filledEdu = state.education.filter(function (e) { return e.degreeAr || e.degreeEn; });
+        if (filledEdu.length) {
+          html += '<section class="cv-section"><h2 class="cv-section-title">' + tEdu + '</h2>';
+          filledEdu.forEach(function (e) {
+            const deg = isEn ? (e.degreeEn || e.degreeAr) : isBi ? [e.degreeAr, e.degreeEn].filter(Boolean).join(' | ') : (e.degreeAr || e.degreeEn);
+            html += '<div class="cv-edu-row"><div><strong>' + esc(deg) + '</strong>' + (e.instAr ? ' — ' + esc(e.instAr) : '') + '</div>' + (e.year ? '<span dir="ltr">' + esc(e.year) + '</span>' : '') + '</div>';
+          });
+          html += '</section>';
+        }
+
+        const langsVal = isEn ? (state.langsEn || state.langsAr) : isBi ? [state.langsAr, state.langsEn].filter(Boolean).join(' | ') : (state.langsAr || state.langsEn);
+        if (langsVal) {
+          html += '<section class="cv-section"><h2 class="cv-section-title">' + tLangs + '</h2><p class="cv-summary">' + esc(langsVal) + '</p></section>';
+        }
+
+        root.innerHTML = html;
+      }
+
+      /* Real-Time ATS Readiness Checker */
+      function renderATS() {
+        const hasName = Boolean((state.nameAr || state.nameEn).trim());
+        const hasContact = Boolean(state.email.trim() && state.phone.trim());
+        const summaryText = (state.summaryAr || state.summaryEn || '').trim();
+        const summaryOk = summaryText.length >= 40 && summaryText.length <= 500;
+        const expOk = state.experiences.some(function (e) { return (e.titleAr || e.titleEn).trim(); });
+        const skillsOk = state.skills.some(function (s) { return s.items.trim(); });
+        const allBullets = state.experiences.map(function (e) {
+          return [].concat(e.bulletsAr || [], e.bulletsEn || []).join(' ');
+        }).join(' ');
+        const actionOk = /(تطوير|بناء|تصميم|تحسين|إدارة|تنفيذ|ربط|تأسيس|إطلاق|Developed|Built|Designed|Improved|Led|Created|Implemented|Integrated|Launched)/i.test(allBullets);
+        const clutterFree = !/(المراجع متوفرة عند الطلب|المراجع عند الطلب|references available upon request)/i.test(summaryText + ' ' + allBullets);
+
+        const checks = [
+          { label: 'اكتمال بيانات التواصل', ok: hasName && hasContact, tip: 'أضف الاسم الكامل والبريد الإلكتروني ورقم الهاتف.' },
+          { label: 'ملخص مهني موجز (2-3 أسطر)', ok: summaryOk, tip: 'اكتب ملخصاً مهنياً واضحاً بين 40 و500 حرف.' },
+          { label: 'وجود خبرات أو مشاريع', ok: expOk, tip: 'أضف خبرة عملية أو مشروعاً واحداً على الأقل.' },
+          { label: 'أفعال إنجاز واضحة في النقاط', ok: actionOk, tip: 'ابدأ نقاط الإنجاز بأفعال مباشرة مثل: تطوير، بناء، تحسين، Built، Designed.' },
+          { label: 'مهارات مصنفة حسب المجال', ok: skillsOk, tip: 'أضف تصنيفاً واحداً على الأقل للمهارات التقنية أو الأساسية.' },
+          { label: 'خلو النص من العبارات الإنشائية', ok: clutterFree, tip: 'احذف عبارات مثل "المراجع متوفرة عند الطلب".' }
+        ];
+
+        const passed = checks.filter(function (c) { return c.ok; }).length;
+        const score = Math.round((passed / checks.length) * 100);
+        const scoreEl = document.getElementById('ats-score');
+        scoreEl.textContent = score + '%';
+        scoreEl.className = 'ats-score ' + (score >= 80 ? 'good' : score >= 50 ? 'mid' : '');
+
+        document.getElementById('ats-checklist').innerHTML = checks.map(function (c) {
+          return '<li class="ats-item ' + (c.ok ? 'ok' : '') + '"><span class="ats-dot"></span><span>' + c.label + '</span></li>';
+        }).join('');
+
+        const pendingTips = checks.filter(function (c) { return !c.ok; }).map(function (c) { return c.tip; });
+        const tipsEl = document.getElementById('ats-tips');
+        if (pendingTips.length) {
+          tipsEl.classList.remove('hidden');
+          tipsEl.innerHTML = pendingTips.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+        } else {
+          tipsEl.classList.add('hidden');
+          tipsEl.innerHTML = '';
+        }
+      }
+
+      /* Mode Switching */
+      const modeCreate = document.getElementById('mode-create');
+      const modeUntangle = document.getElementById('mode-untangle');
+      const panelCreate = document.getElementById('panel-create');
+      const panelUntangle = document.getElementById('panel-untangle');
+
+      function setMode(mode) {
+        const isCreate = mode === 'create';
+        modeCreate.classList.toggle('active', isCreate);
+        modeUntangle.classList.toggle('active', !isCreate);
+        panelCreate.classList.toggle('hidden', !isCreate);
+        panelUntangle.classList.toggle('hidden', isCreate);
+      }
+      modeCreate.addEventListener('click', function () { setMode('create'); });
+      modeUntangle.addEventListener('click', function () { setMode('untangle'); });
+
+      /* Mobile View Toggle */
+      const mobEdit = document.getElementById('mob-edit-btn');
+      const mobPrev = document.getElementById('mob-preview-btn');
+      const editorPane = document.getElementById('editor-pane');
+      const previewPane = document.getElementById('preview-pane');
+
+      mobEdit.addEventListener('click', function () {
+        mobEdit.classList.add('active');
+        mobPrev.classList.remove('active');
+        editorPane.classList.remove('mobile-hide');
+        previewPane.classList.add('mobile-hide');
+      });
+      mobPrev.addEventListener('click', function () {
+        mobPrev.classList.add('active');
+        mobEdit.classList.remove('active');
+        previewPane.classList.remove('mobile-hide');
+        editorPane.classList.add('mobile-hide');
+      });
+
+      /* Untangle & Audit Parser */
+      let parsedCandidate = null;
+      document.getElementById('btn-clear-untangle').addEventListener('click', function () {
+        document.getElementById('untangle-input').value = '';
+        document.getElementById('cleanup-log-card').classList.add('hidden');
+        parsedCandidate = null;
+      });
+
+      document.getElementById('btn-run-untangle').addEventListener('click', function () {
+        const raw = document.getElementById('untangle-input').value.trim();
+        if (!raw) {
+          showToast('الصق نص السيرة الذاتية أولاً');
+          return;
+        }
+
+        const lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        const seen = new Set();
+        const cleaned = [];
+        const logs = [];
+        let dupCount = 0;
+        let fillerCount = 0;
+        const fillerRegex = /(المراجع متوفرة عند الطلب|المراجع عند الطلب|references available upon request|available upon request|objective\s*:|الهدف الوظيفي\s*[:：]\s*الحصول على وظيفة)/i;
+
+        lines.forEach(function (line) {
+          if (fillerRegex.test(line)) {
+            fillerCount++;
+            return;
+          }
+          const key = line.toLowerCase().replace(/^[-•*]\s*/, '').replace(/\s+/g, ' ').trim();
+          if (seen.has(key)) {
+            dupCount++;
+            return;
+          }
+          seen.add(key);
+          cleaned.push(line);
+        });
+
+        if (dupCount) logs.push('تم حذف ' + dupCount + ' أسطر مكررة تماماً.');
+        if (fillerCount) logs.push('تم استبعاد ' + fillerCount + ' عبارات إنشائية غير مفيدة.');
+
+        const emailMatch = raw.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+        const phoneMatch = raw.match(/(\+?\d[\d\s\-()]{7,16}\d)/);
+        const urlMatches = raw.match(/(https?:\/\/[^\s,]+|(?:linkedin|github)\.com\/[^\s,]+)/gi) || [];
+
+        if (emailMatch) logs.push('تم اكتشاف البريد الإلكتروني: ' + emailMatch[0]);
+        if (phoneMatch) logs.push('تم اكتشاف رقم الهاتف: ' + phoneMatch[0].trim());
+        if (urlMatches.length) logs.push('تم اكتشاف روابط: ' + Array.from(new Set(urlMatches)).join(', '));
+
+        const next = createEmptyState();
+        next.previewLang = state.previewLang || 'ar';
+        if (emailMatch) next.email = emailMatch[0];
+        if (phoneMatch) next.phone = phoneMatch[0].trim();
+        if (urlMatches.length) next.links = Array.from(new Set(urlMatches)).join(', ');
+
+        let section = 'header';
+        const expLines = [];
+        const skillLines = [];
+        const summaryLines = [];
+        const eduLines = [];
+
+        cleaned.forEach(function (line) {
+          if (/^(الاسم|name)\s*[:：]/i.test(line)) {
+            const v = line.replace(/^(الاسم|name)\s*[:：]\s*/i, '').trim();
+            if (/[\u0600-\u06FF]/.test(v)) next.nameAr = v; else next.nameEn = v;
+            return;
+          }
+          if (line.length < 36 && /(الخبرات|المشاريع|experience|projects)/i.test(line)) { section = 'exp'; return; }
+          if (line.length < 30 && /(المهارات|skills)/i.test(line)) { section = 'skills'; return; }
+          if (line.length < 30 && /(الملخص|نبذة|summary|profile)/i.test(line)) { section = 'summary'; return; }
+          if (line.length < 36 && /(التعليم|الشهادات|education|certifications)/i.test(line)) { section = 'edu'; return; }
+          if (line.length < 25 && /(اللغات|languages)/i.test(line)) { section = 'langs'; return; }
+
+          if (section === 'summary' || /^(الملخص|summary)\s*[:：]/i.test(line)) {
+            summaryLines.push(line.replace(/^(الملخص|summary)\s*[:：]\s*/i, '').trim());
+          } else if (section === 'skills' || /^(المهارات|skills)\s*[:：]/i.test(line)) {
+            skillLines.push(line.replace(/^(المهارات|skills)\s*[:：]\s*/i, '').trim());
+          } else if (section === 'edu' || /^(التعليم|education)\s*[:：]/i.test(line)) {
+            eduLines.push(line.replace(/^(التعليم|education)\s*[:：]\s*/i, '').trim());
+          } else if (section === 'langs' || /^(اللغات|languages)\s*[:：]/i.test(line)) {
+            const lv = line.replace(/^(اللغات|languages)\s*[:：]\s*/i, '').trim();
+            if (/[\u0600-\u06FF]/.test(lv)) next.langsAr = lv; else next.langsEn = lv;
+          } else if (section === 'exp') {
+            expLines.push(line.replace(/^[-•*]\s*/, '').trim());
+          } else if (!next.nameAr && !next.nameEn && line.length < 50 && !line.includes('@')) {
+            if (/[\u0600-\u06FF]/.test(line)) next.nameAr = line; else next.nameEn = line;
+          }
+        });
+
+        if (summaryLines.length) {
+          const joined = summaryLines.join(' ');
+          if (/[\u0600-\u06FF]/.test(joined)) next.summaryAr = joined; else next.summaryEn = joined;
+          logs.push('تم استخراج الملخص المهني.');
+        }
+
+        if (expLines.length) {
+          const first = expLines[0];
+          const isAr = /[\u0600-\u06FF]/.test(first);
+          next.experiences.push({
+            id: uid(),
+            titleAr: isAr ? first : '',
+            titleEn: isAr ? '' : first,
+            metaAr: '',
+            metaEn: '',
+            dates: '',
+            bulletsAr: isAr ? expLines.slice(1) : [''],
+            bulletsEn: isAr ? [''] : expLines.slice(1)
+          });
+          logs.push('تم تنظيم قسم الخبرات والمشاريع (' + expLines.length + ' أسطر).');
+        }
+
+        if (skillLines.length) {
+          next.skills.push({
+            id: uid(),
+            catAr: 'المهارات المستخرجة',
+            catEn: 'Extracted Skills',
+            items: skillLines.join(', ')
+          });
+          logs.push('تم تجميع المهارات في تصنيف موحد.');
+        }
+
+        if (eduLines.length) {
+          eduLines.forEach(function (e) {
+            const isAr = /[\u0600-\u06FF]/.test(e);
+            next.education.push({
+              id: uid(),
+              degreeAr: isAr ? e : '',
+              degreeEn: isAr ? '' : e,
+              instAr: '',
+              year: ''
+            });
+          });
+          logs.push('تم استخراج ' + eduLines.length + ' مؤهل أو شهادة.');
+        }
+
+        if (!logs.length) logs.push('لم يتم رصد تكرارات أو عبارات إنشائية؛ النص جاهز للنقل.');
+
+        parsedCandidate = next;
+        document.getElementById('cleanup-log-list').innerHTML = logs.map(function (m) {
+          return '<li>' + esc(m) + '</li>';
+        }).join('');
+        document.getElementById('cleanup-log-card').classList.remove('hidden');
+        showToast('اكتمل تحليل النص');
+      });
+
+      document.getElementById('btn-transfer-editor').addEventListener('click', function () {
+        if (!parsedCandidate) return;
+        state = parsedCandidate;
+        saveState();
+        syncInputs();
+        setMode('create');
+        showToast('تم نقل البيانات المنظمة إلى المحرر');
+      });
+
+      /* Markdown Builder */
+      function buildMarkdown() {
+        const lines = [];
+        const name = [state.nameAr, state.nameEn].filter(Boolean).join(' | ');
+        if (name) lines.push('# ' + name);
+        const role = [state.roleAr, state.roleEn].filter(Boolean).join(' | ');
+        if (role) lines.push('**' + role + '**');
+        const contact = [state.locationAr || state.locationEn, state.email, state.phone, state.links].filter(Boolean).join(' | ');
+        if (contact) lines.push(contact);
+
+        if (state.summaryAr || state.summaryEn) {
+          lines.push('', '## الملخص المهني');
+          if (state.summaryAr) lines.push(state.summaryAr);
+          if (state.summaryEn) lines.push(state.summaryEn);
+        }
+
+        if (state.experiences.length) {
+          lines.push('', '## الخبرات والمشاريع');
+          state.experiences.forEach(function (e) {
+            const title = [e.titleAr, e.titleEn].filter(Boolean).join(' | ');
+            if (!title) return;
+            const meta = [e.metaAr, e.metaEn].filter(Boolean).join(' / ');
+            lines.push('* **' + title + '**' + (meta ? ' — ' + meta : '') + (e.dates ? ' (' + e.dates + ')' : ''));
+            [].concat(e.bulletsAr || [], e.bulletsEn || []).map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (b) {
+              lines.push('  * ' + b);
+            });
+          });
+        }
+
+        if (state.skills.length) {
+          lines.push('', '## المهارات التقنية والأساسية');
+          state.skills.forEach(function (s) {
+            const cat = [s.catAr, s.catEn].filter(Boolean).join(' / ');
+            if (cat || s.items) lines.push('* **' + cat + ':** ' + s.items);
+          });
+        }
+
+        if (state.education.length) {
+          lines.push('', '## التعليم والشهادات');
+          state.education.forEach(function (e) {
+            const deg = [e.degreeAr, e.degreeEn].filter(Boolean).join(' | ');
+            if (deg) lines.push('* ' + deg + (e.instAr ? ' — ' + e.instAr : '') + (e.year ? ' (' + e.year + ')' : ''));
+          });
+        }
+
+        if (state.langsAr || state.langsEn) {
+          lines.push('', '## اللغات');
+          lines.push([state.langsAr, state.langsEn].filter(Boolean).join(' | '));
+        }
+
+        return lines.join('\n').trim();
+      }
+
+      /* Copy Markdown */
+      document.getElementById('btn-copy-md').addEventListener('click', function () {
+        const md = buildMarkdown();
+        if (!md) {
+          showToast('لا يوجد محتوى للنسخ');
+          return;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = md;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('تم نسخ Markdown بنجاح');
+        } catch (err) {
+          showToast('تعذر النسخ التلقائي');
+        }
+        document.body.removeChild(ta);
+      });
+
+      /* Download .md */
+      document.getElementById('btn-download-md').addEventListener('click', function () {
+        const md = buildMarkdown();
+        if (!md) {
+          showToast('لا يوجد محتوى للتنزيل');
+          return;
+        }
+        const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cv.md';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم تنزيل ملف cv.md');
+      });
+
+      /* JSON Export / Import */
+      document.getElementById('btn-export-json').addEventListener('click', function () {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cv-backup.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير النسخة الاحتياطية JSON');
+      });
+
+      const fileInput = document.getElementById('json-file-input');
+      document.getElementById('btn-import-json').addEventListener('click', function () {
+        fileInput.value = '';
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            state = Object.assign(createEmptyState(), parsed);
+            saveState();
+            syncInputs();
+            showToast('تم استيراد البيانات بنجاح');
+          } catch (err) {
+            showToast('ملف JSON غير صالح');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      /* Print / PDF */
+      document.getElementById('btn-print').addEventListener('click', function () {
+        window.print();
+      });
+
+      /* Clear All Modal */
+      const clearModal = document.getElementById('clear-modal');
+      document.getElementById('btn-clear-open').addEventListener('click', function () {
+        clearModal.classList.remove('hidden');
+      });
+      document.getElementById('btn-clear-cancel').addEventListener('click', function () {
+        clearModal.classList.add('hidden');
+      });
+      document.getElementById('btn-clear-confirm').addEventListener('click', function () {
+        state = createEmptyState();
+        saveState();
+        syncInputs();
+        clearModal.classList.add('hidden');
+        showToast('تم مسح جميع البيانات');
+      });
+
+      syncInputs();
+    })();
+  </script>
+</body>
+</html>
